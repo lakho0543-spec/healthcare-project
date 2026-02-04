@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthCare Connect | Premium Medical Platform</title>
+
+    <!-- Supabase Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/js/supabase-config.js"></script>
+    
+    <!-- FONT AWESOME ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- ANIMATION LIBRARY -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- OUR CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- NAVIGATION BAR -->
+    <nav class="glass-navbar">
+        <div class="nav-container">
+            <!-- LOGO -->
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <h1>Health<span>Care</span>Connect</h1>
+            </div>
+            
+            <!-- NAV BUTTONS -->
+            <div class="nav-buttons">
+                <button class="btn-login" onclick="goToLogin()">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <button class="btn-register" onclick="goToRegister()">
+                    <i class="fas fa-user-plus"></i> Register
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="hero-bg-animation"></div>
+        
+        <div class="hero-content">
+            <h2 data-aos="fade-up" data-aos-delay="100">
+                Welcome to <span class="gradient-text">Next-Gen</span> Healthcare
+            </h2>
+            
+            <p data-aos="fade-up" data-aos-delay="200">
+                Connecting patients with the best doctors using AI-powered matching
+            </p>
+            
+            <!-- ROLE SELECTION CARDS -->
+            <div class="role-cards-container">
+                <!-- PATIENT CARD -->
+                <div class="role-card patient-role" 
+                     data-aos="zoom-in" 
+                     data-aos-delay="300"
+                     onclick="selectRole('patient')">
+                    <div class="card-icon">
+                        <i class="fas fa-user-injured"></i>
+                    </div>
+                    <h3>I am a Patient</h3>
+                    <p>Find perfect doctors, book appointments instantly</p>
+                    <div class="select-indicator">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                    <div class="card-hover-effect"></div>
+                </div>
+                
+                <!-- DOCTOR CARD -->
+                <div class="role-card doctor-role" 
+                     data-aos="zoom-in" 
+                     data-aos-delay="400"
+                     onclick="selectRole('doctor')">
+                    <div class="card-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>I am a Doctor</h3>
+                    <p>Manage appointments, grow your practice</p>
+                    <div class="select-indicator">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                    <div class="card-hover-effect"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ANIMATED SCROLL INDICATOR -->
+        <div class="scroll-indicator" data-aos="fade-up" data-aos-delay="500">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <p>Scroll to explore</p>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features-section">
+        <h2 data-aos="fade-up">Why Choose <span>HealthCare Connect</span>?</h2>
+        
+        <div class="features-grid">
+            <!-- Feature 1 -->
+            <div class="feature-card" data-aos="flip-left">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Secure & Private</h3>
+                <p>Bank-level encryption for all medical data</p>
+            </div>
+            
+            <!-- Feature 2 -->
+            <div class="feature-card" data-aos="flip-left" data-aos-delay="100">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3>Instant Booking</h3>
+                <p>Book appointments in less than 60 seconds</p>
+            </div>
+            
+            <!-- Feature 3 -->
+            <div class="feature-card" data-aos="flip-left" data-aos-delay="200">
+                <div class="feature-icon">
+                    <i class="fas fa-stethoscope"></i>
+                </div>
+                <h3>Smart Matching</h3>
+                <p>AI finds perfect doctor based on symptoms</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2024 HealthCare Connect. All rights reserved.</p>
+        <p>Contact: support@healthcareconnect.com | Phone: 1-800-HEALTH</p>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="assets/js/main.js"></script>
+    
+    <script>
+        // Initialize animations
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+        
+        // Navigation functions
+        function goToLogin() {
+            window.location.href = 'pages/login.html';
+        }
+        
+        function goToRegister() {
+            window.location.href = 'pages/register.html';
+        }
+        
+        function selectRole(role) {
+            localStorage.setItem('selectedRole', role);
+            goToRegister();
+        }
+    </script>
+</body>
+</html>

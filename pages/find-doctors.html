@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Doctors | HealthCare Connect</title>
+    
+    <!-- ICONS & FONTS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- ANIMATIONS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/doctors.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>Loading doctors...</p>
+        </div>
+    </div>
+
+    <!-- Back Button -->
+    <div class="back-btn-container">
+        <button class="back-btn" onclick="goBack()">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </button>
+    </div>
+
+    <!-- Main Container -->
+    <div class="doctors-container">
+        <!-- Header -->
+        <header class="doctors-header">
+            <div class="header-content">
+                <h1>Find Your Perfect Doctor</h1>
+                <p>Browse our network of certified medical specialists</p>
+            </div>
+            <div class="header-stats">
+                <div class="stat">
+                    <h3>150+</h3>
+                    <p>Doctors</p>
+                </div>
+                <div class="stat">
+                    <h3>25+</h3>
+                    <p>Specialties</p>
+                </div>
+                <div class="stat">
+                    <h3>4.8</h3>
+                    <p>Avg Rating</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Search & Filters -->
+        <section class="search-section">
+            <div class="search-box">
+                <div class="search-input">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchDoctors" placeholder="Search doctors by name, specialty, or condition...">
+                </div>
+                <button class="search-btn" onclick="searchDoctors()">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </div>
+            
+            <div class="filters-section">
+                <div class="filter-group">
+                    <label><i class="fas fa-stethoscope"></i> Specialization</label>
+                    <select id="specializationFilter">
+                        <option value="">All Specialties</option>
+                        <option value="Cardiology">Cardiology</option>
+                        <option value="Dermatology">Dermatology</option>
+                        <option value="Pediatrics">Pediatrics</option>
+                        <option value="Orthopedics">Orthopedics</option>
+                        <option value="Neurology">Neurology</option>
+                        <option value="General Medicine">General Medicine</option>
+                        <option value="Dentistry">Dentistry</option>
+                        <option value="Psychiatry">Psychiatry</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label><i class="fas fa-map-marker-alt"></i> Location</label>
+                    <select id="locationFilter">
+                        <option value="">All Locations</option>
+                        <option value="New York">New York</option>
+                        <option value="Los Angeles">Los Angeles</option>
+                        <option value="Chicago">Chicago</option>
+                        <option value="Houston">Houston</option>
+                        <option value="Miami">Miami</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label><i class="fas fa-star"></i> Rating</label>
+                    <select id="ratingFilter">
+                        <option value="">All Ratings</option>
+                        <option value="4.5">4.5+ Stars</option>
+                        <option value="4.0">4.0+ Stars</option>
+                        <option value="3.5">3.5+ Stars</option>
+                    </select>
+                </div>
+                
+                <button class="filter-btn" onclick="applyFilters()">
+                    <i class="fas fa-filter"></i> Apply Filters
+                </button>
+                
+                <button class="clear-btn" onclick="clearFilters()">
+                    <i class="fas fa-times"></i> Clear
+                </button>
+            </div>
+        </section>
+
+        <!-- Doctors Grid -->
+        <section class="doctors-grid-section">
+            <h2>Available Doctors <span id="doctorCount">(12)</span></h2>
+            
+            <div class="doctors-grid" id="doctorsGrid">
+                <!-- Doctors will be loaded here -->
+            </div>
+            
+            <div class="empty-state" id="noDoctorsFound" style="display: none;">
+                <i class="fas fa-user-md"></i>
+                <h3>No doctors found</h3>
+                <p>Try adjusting your search filters</p>
+                <button class="btn-primary" onclick="clearFilters()">
+                    Clear Filters
+                </button>
+            </div>
+            
+            <div class="load-more">
+                <button class="btn-load-more" onclick="loadMoreDoctors()">
+                    <i class="fas fa-plus"></i> Load More Doctors
+                </button>
+            </div>
+        </section>
+
+        <!-- Recommended for You -->
+        <section class="recommended-section">
+            <h2>Recommended For You</h2>
+            <p class="section-subtitle">Based on your age and health profile</p>
+            
+            <div class="recommended-doctors" id="recommendedDoctors">
+                <!-- Recommended doctors will be loaded here -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Doctor Details Modal -->
+    <div class="modal-overlay" id="doctorModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 id="modalDoctorName">Doctor Details</h3>
+                <button class="modal-close" onclick="closeDoctorModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalDoctorDetails">
+                <!-- Doctor details will be loaded here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeDoctorModal()">
+                    Cancel
+                </button>
+                <button class="btn-primary" onclick="bookWithDoctor()">
+                    <i class="fas fa-calendar-plus"></i> Book Appointment
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../assets/js/find-doctors.js"></script>
+    
+    <script>
+        // Initialize animations
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+        
+        // Back function
+        function goBack() {
+            window.history.back();
+        }
+        
+        // Load doctors on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                document.getElementById('loadingScreen').style.display = 'none';
+                loadDoctors();
+                loadRecommendedDoctors();
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

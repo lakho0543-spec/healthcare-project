@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<!-- pages/doctor-dashboard.html -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard | HealthCare Connect</title>
+    
+    <!-- ICONS & FONTS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../assets/js/supabase-config.js"></script>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>Loading doctor dashboard...</p>
+        </div>
+    </div>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container" id="dashboardContainer" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <h2>HealthCare<span>Connect</span></h2>
+                </div>
+                <div class="user-info" id="userInfo">
+                    <div class="user-avatar doctor-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="user-details">
+                        <h3 id="doctorName">Dr. Loading...</h3>
+                        <p id="doctorSpecialty">Specialist</p>
+                        <p id="doctorStatus" class="status-online">● Online</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active">
+                        <a href="#" onclick="navigateTo('dashboard')">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="viewAppointments()">
+                            <i class="fas fa-calendar-check"></i>
+                            <span>Appointments</span>
+                            <span class="nav-badge" id="pendingAppointments">0</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="viewPatients()">
+                            <i class="fas fa-user-injured"></i>
+                            <span>My Patients</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="manageSchedule()">
+                            <i class="fas fa-clock"></i>
+                            <span>Schedule</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="writePrescription()">
+                            <i class="fas fa-prescription"></i>
+                            <span>Prescriptions</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="editProfile()">
+                            <i class="fas fa-user-cog"></i>
+                            <span>Profile</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn-status" id="statusToggle" onclick="toggleStatus()">
+                    <i class="fas fa-circle"></i>
+                    <span>Available</span>
+                </button>
+                <button class="btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <h1>Doctor Dashboard</h1>
+                    <p id="welcomeMessage">Welcome back, Doctor!</p>
+                    <p id="currentDate" class="current-date"></p>
+                </div>
+                <div class="header-right">
+                    <div class="header-actions">
+                        <button class="btn-notification" onclick="showNotifications()">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge" id="notificationCount">3</span>
+                        </button>
+                        <button class="btn-refresh" onclick="refreshDashboard()">
+                            <i class="fas fa-redo"></i>
+                        </button>
+                        <button class="btn-help" onclick="showHelp()">
+                            <i class="fas fa-question-circle"></i>
+                            Help
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Stats Cards -->
+            <section class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="todayAppointments">5</h3>
+                            <p>Today's Appointments</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-user-injured"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalPatients">128</h3>
+                            <p>Total Patients</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="doctorRating">4.8</h3>
+                            <p>Average Rating</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="monthlyEarnings">$8,420</h3>
+                            <p>This Month</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Today's Appointments -->
+            <section class="appointments-section">
+                <div class="section-header">
+                    <h2>Today's Appointments</h2>
+                    <button class="btn-view-all" onclick="viewAllAppointments()">View All</button>
+                </div>
+                <div class="appointments-list">
+                    <div id="todayAppointmentsList">
+                        <!-- Appointments will load here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Actions -->
+            <section class="actions-section">
+                <h2>Quick Actions</h2>
+                <div class="actions-grid">
+                    <div class="action-card" onclick="viewSchedule()">
+                        <div class="action-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h3>View Schedule</h3>
+                        <p>Check your daily timetable</p>
+                    </div>
+                    <div class="action-card" onclick="addTimeSlot()">
+                        <div class="action-icon">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <h3>Add Time Slot</h3>
+                        <p>Add availability for appointments</p>
+                    </div>
+                    <div class="action-card" onclick="writePrescription()">
+                        <div class="action-icon">
+                            <i class="fas fa-file-prescription"></i>
+                        </div>
+                        <h3>Write Prescription</h3>
+                        <p>Create new prescription</p>
+                    </div>
+                    <div class="action-card" onclick="medicalAdvice()">
+                        <div class="action-icon">
+                            <i class="fas fa-comment-medical"></i>
+                        </div>
+                        <h3>Medical Advice</h3>
+                        <p>Provide health recommendations</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent Patients -->
+            <section class="patients-section">
+                <div class="section-header">
+                    <h2>Recent Patients</h2>
+                    <button class="btn-view-all" onclick="viewAllPatients()">View All</button>
+                </div>
+                <div class="patients-list">
+                    <div id="recentPatientsList">
+                        <!-- Patients will load here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../assets/js/doctor-dashboard.js"></script>
+    
+    <script>
+        // Set current date
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+    </script>
+</body>
+</html>

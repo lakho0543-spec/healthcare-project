@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Records - Healthcare Connect</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>Loading medical records...</p>
+        </div>
+    </div>
+
+    <div class="dashboard-container" id="dashboardContainer" style="display: none;">
+        <!-- Same sidebar as dashboard -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <h2>HealthCare<span>Connect</span></h2>
+                </div>
+                <div class="user-info" id="userInfo">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <h3 id="userName">Loading...</h3>
+                        <p id="userRole">Patient</p>
+                        <p id="patientAge">Age: Loading...</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="patient-dashboard.html"><i class="fas fa-home"></i> <span>Dashboard</span></a></li>
+                    <li><a href="patient-profile.html"><i class="fas fa-user"></i> <span>My Profile</span></a></li>
+                    <li class="active"><a href="medical-records.html"><i class="fas fa-file-medical"></i> <span>Medical Records</span></a></li>
+                    <li><a href="appointments.html"><i class="fas fa-calendar-check"></i> <span>Appointments</span></a></li>
+                    <li><a href="prescriptions.html"><i class="fas fa-prescription"></i> <span>Prescriptions</span></a></li>
+                    <li><a href="find-doctors.html"><i class="fas fa-user-md"></i> <span>Find Doctors</span></a></li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <h1>Medical Records</h1>
+                    <p>View and manage your medical documents</p>
+                </div>
+                <div class="header-right">
+                    <div class="header-actions">
+                        <button class="btn-notification" onclick="showNotifications()">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge" id="notificationCount">0</span>
+                        </button>
+                        <button class="btn-upload" onclick="uploadRecord()">
+                            <i class="fas fa-upload"></i> Upload Record
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <div class="records-container">
+                <div class="records-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-file-medical-alt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalRecords">0</h3>
+                            <p>Total Records</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="pdfRecords">0</h3>
+                            <p>PDF Files</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-file-image"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="imageRecords">0</h3>
+                            <p>Images</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="records-list">
+                    <h2>Your Medical Records</h2>
+                    <div class="records-grid" id="recordsGrid">
+                        <div class="empty-state">
+                            <i class="fas fa-file-medical-alt"></i>
+                            <h3>No medical records yet</h3>
+                            <p>Upload your first medical record to get started</p>
+                            <button class="btn-primary" onclick="uploadRecord()">
+                                <i class="fas fa-upload"></i> Upload First Record
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../assets/js/supabase-config.js"></script>
+    <script src="../assets/js/utils.js"></script>
+    <script src="../assets/js/medical-records.js"></script>
+    <script>
+        // Simple medical records JS
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load user data
+            loadUserData();
+        });
+
+        async function loadUserData() {
+            try {
+                const { session } = await window.supabaseUtils.getSession();
+                if (session) {
+                    document.getElementById('userName').textContent = 
+                        session.user.user_metadata?.full_name || session.user.email.split('@')[0];
+                    
+                    // Hide loading, show dashboard
+                    document.getElementById('loadingScreen').style.display = 'none';
+                    document.getElementById('dashboardContainer').style.display = 'flex';
+                } else {
+                    window.location.href = 'login.html';
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        function uploadRecord() {
+            alert('Upload medical record feature coming soon!');
+        }
+
+        function showNotifications() {
+            alert('Notifications feature coming soon!');
+        }
+
+        async function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                await window.supabaseUtils.signOut();
+                window.location.href = '../index.html';
+            }
+        }
+    </script>
+</body>
+</html>

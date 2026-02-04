@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard | HealthCare Connect</title>
+    
+    <!-- ICONS & FONTS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- ANIMATIONS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../assets/js/supabase-config.js"></script>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>Loading your dashboard...</p>
+        </div>
+    </div>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container" id="dashboardContainer" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <h2>HealthCare<span>Connect</span></h2>
+                </div>
+                <div class="user-info" id="userInfo">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <h3 id="userName">Loading...</h3>
+                        <p id="userRole">Patient</p>
+                        <p id="patientAge">Age: Loading...</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active">
+                        <a href="#" onclick="navigateTo('dashboard')">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="findDoctors()">
+                            <i class="fas fa-search"></i>
+                            <span>Find Doctors</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="viewAppointments()">
+                            <i class="fas fa-calendar-check"></i>
+                            <span>My Appointments</span>
+                            <span class="nav-badge" id="appointmentBadge">0</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="viewPrescriptions()">
+                            <i class="fas fa-prescription"></i>
+                            <span>Prescriptions</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="uploadRecords()">
+                            <i class="fas fa-file-medical"></i>
+                            <span>Medical Records</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="editProfile()">
+                            <i class="fas fa-user-cog"></i>
+                            <span>Profile Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <h1>Patient Dashboard</h1>
+                    <p id="welcomeMessage">Welcome back!</p>
+                    <p id="currentDate" class="current-date"></p>
+                </div>
+                <div class="header-right">
+                    <div class="header-actions">
+                        <button class="btn-notification" onclick="showNotifications()">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge" id="notificationCount">0</span>
+                        </button>
+                        <button class="btn-refresh" onclick="refreshDashboard()">
+                            <i class="fas fa-redo"></i>
+                        </button>
+                        <button class="btn-help" onclick="showHelp()">
+                            <i class="fas fa-question-circle"></i>
+                            Help
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Stats Cards -->
+            <section class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalAppointments">0</h3>
+                            <p>Total Appointments</p>
+                            <p class="stat-trend" id="appointmentsTrend"></p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="doctorsVisited">0</h3>
+                            <p>Doctors Visited</p>
+                            <p class="stat-trend" id="doctorsTrend"></p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-prescription"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="prescriptions">0</h3>
+                            <p>Prescriptions</p>
+                            <p class="stat-trend" id="prescriptionsTrend"></p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="healthScore">85%</h3>
+                            <p>Health Score</p>
+                            <p class="stat-trend" id="healthTrend"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Age-based Doctor Filter -->
+            <section class="age-filter-section" id="ageFilterSection">
+                <h2>Age-Based Healthcare Recommendations</h2>
+                <p class="section-subtitle">Personalized doctor recommendations based on your age</p>
+                
+                <div class="age-info-card">
+                    <div class="age-icon">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="age-content">
+                        <h3>Your Profile: <span id="userAgeGender">Loading...</span></h3>
+                        <p id="ageRecommendation">Loading personalized recommendations...</p>
+                        <div class="recommended-specializations" id="recommendedSpecializations">
+                            <!-- Specializations will be added by JS -->
+                        </div>
+                    </div>
+                    <button class="btn-find-doctors" onclick="findDoctors()">
+                        <i class="fas fa-search"></i>
+                        Find Recommended Doctors
+                    </button>
+                </div>
+            </section>
+
+            <!-- Quick Actions -->
+            <section class="actions-section">
+                <h2>Quick Actions</h2>
+                <div class="actions-grid">
+                    <div class="action-card" onclick="findDoctors()">
+                        <div class="action-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3>Find Doctor</h3>
+                        <p>Book appointment with specialist</p>
+                        <div class="action-arrow">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                    <div class="action-card" onclick="bookAppointment()">
+                        <div class="action-icon">
+                            <i class="fas fa-calendar-plus"></i>
+                        </div>
+                        <h3>Book Appointment</h3>
+                        <p>Schedule new appointment</p>
+                        <div class="action-arrow">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                    <div class="action-card" onclick="viewAppointments()">
+                        <div class="action-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h3>View Appointments</h3>
+                        <p>Check upcoming visits</p>
+                        <div class="action-arrow">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                    <div class="action-card" onclick="emergencyContact()">
+                        <div class="action-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <h3>Emergency Contact</h3>
+                        <p>24/7 medical support</p>
+                        <div class="action-arrow">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent Appointments -->
+            <section class="activity-section">
+                <div class="section-header">
+                    <h2>Recent Appointments</h2>
+                    <button class="btn-view-all" onclick="viewAllAppointments()">View All</button>
+                </div>
+                <div class="activity-list">
+                    <div class="empty-state" id="emptyAppointments">
+                        <i class="fas fa-calendar-plus"></i>
+                        <h3>No appointments yet</h3>
+                        <p>Book your first appointment to get started</p>
+                        <button class="btn-primary" onclick="findDoctors()">
+                            <i class="fas fa-search"></i> Find Doctors
+                        </button>
+                    </div>
+                    <div id="recentAppointments">
+                        <!-- Appointments will be loaded here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Health Tips -->
+            <section class="health-tips-section">
+                <div class="section-header">
+                    <h2>Health Tips</h2>
+                    <button class="btn-refresh-tips" onclick="refreshHealthTips()">
+                        <i class="fas fa-redo"></i> Refresh Tips
+                    </button>
+                </div>
+                <div class="health-tips">
+                    <div class="health-tip-card">
+                        <i class="fas fa-tint"></i>
+                        <h3>Stay Hydrated</h3>
+                        <p>Drink at least 8 glasses of water daily for optimal health and energy.</p>
+                    </div>
+                    <div class="health-tip-card">
+                        <i class="fas fa-walking"></i>
+                        <h3>Daily Exercise</h3>
+                        <p>30 minutes of daily walking improves cardiovascular health and mood.</p>
+                    </div>
+                    <div class="health-tip-card">
+                        <i class="fas fa-apple-alt"></i>
+                        <h3>Balanced Diet</h3>
+                        <p>Include fruits, vegetables, and whole grains in your daily meals.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notifications Panel -->
+    <div class="notifications-panel" id="notificationsPanel">
+        <div class="notifications-header">
+            <h3><i class="fas fa-bell"></i> Notifications</h3>
+            <button class="btn-close-notifications" onclick="hideNotifications()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="notifications-list" id="notificationsList">
+            <!-- Notifications will be loaded here -->
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../assets/js/patient-dashboard.js"></script>
+    
+    <script>
+        // Initialize animations
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+        
+        // Set current date
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+    </script>
+</body>
+</html>

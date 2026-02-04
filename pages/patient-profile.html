@@ -1,0 +1,363 @@
+<!-- patient-profile.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Healthcare Connect</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/patient-profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>Loading your profile...</p>
+        </div>
+    </div>
+
+    <!-- Dashboard Container -->
+    <div id="dashboardContainer" class="dashboard-container" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <h2>Health<span>Care</span></h2>
+                </div>
+                
+                <div class="user-info">
+                    <div class="user-avatar" id="profileAvatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <h3 id="userName">Loading...</h3>
+                        <p id="userAgeGender">Age, Gender</p>
+                        <p class="status-online"><i class="fas fa-circle"></i> Online</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="patient-dashboard.html"><i class="fas fa-home"></i> <span>Dashboard</span></a></li>
+                    <li class="active"><a href="patient-profile.html"><i class="fas fa-user"></i> <span>My Profile</span></a></li>
+                    <li><a href="medical-records.html"><i class="fas fa-file-medical"></i> <span>Medical Records</span></a></li>
+                    <li><a href="appointments.html"><i class="fas fa-calendar-check"></i> <span>Appointments</span> <span class="nav-badge" id="appointmentBadge">0</span></a></li>
+                    <li><a href="prescriptions.html"><i class="fas fa-prescription"></i> <span>Prescriptions</span></a></li>
+                    <li><a href="find-doctors.html"><i class="fas fa-user-md"></i> <span>Find Doctors</span></a></li>
+                    <li><a href="health-tracker.html"><i class="fas fa-heartbeat"></i> <span>Health Tracker</span></a></li>
+                    <li><a href="settings.html"><i class="fas fa-cog"></i> <span>Settings</span></a></li>
+                </ul>
+            </nav>
+
+            <!-- Footer -->
+            <div class="sidebar-footer">
+                <button class="btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <h1>My Profile</h1>
+                    <p>Manage your personal information and health details</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-notification" onclick="showNotifications()">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge" id="notificationCount">0</span>
+                    </button>
+                    <button class="btn-help" onclick="showHelp()">
+                        <i class="fas fa-question-circle"></i>
+                        Help
+                    </button>
+                    <button class="btn-refresh" onclick="refreshProfile()">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Profile Content -->
+            <div class="profile-container">
+                <!-- Profile Header -->
+                <div class="profile-header">
+                    <div class="profile-cover">
+                        <div class="cover-content">
+                            <div class="avatar-large" id="largeAvatar">
+                                <i class="fas fa-user"></i>
+                                <button class="avatar-upload" onclick="triggerAvatarUpload()">
+                                    <i class="fas fa-camera"></i>
+                                </button>
+                            </div>
+                            <div class="profile-info">
+                                <h2 id="profileName">Loading...</h2>
+                                <p class="profile-email" id="profileEmail">loading@email.com</p>
+                                <div class="profile-stats">
+                                    <div class="stat">
+                                        <h3 id="totalAppointments">0</h3>
+                                        <p>Appointments</p>
+                                    </div>
+                                    <div class="stat">
+                                        <h3 id="healthScore">0%</h3>
+                                        <p>Health Score</p>
+                                    </div>
+                                    <div class="stat">
+                                        <h3 id="doctorsVisited">0</h3>
+                                        <p>Doctors Visited</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Tabs -->
+                <div class="profile-tabs">
+                    <button class="tab-btn active" onclick="switchTab('personal')">Personal Info</button>
+                    <button class="tab-btn" onclick="switchTab('medical')">Medical Info</button>
+                    <button class="tab-btn" onclick="switchTab('insurance')">Insurance</button>
+                    <button class="tab-btn" onclick="switchTab('emergency')">Emergency Contacts</button>
+                </div>
+
+                <!-- Personal Info Tab -->
+                <div id="personalTab" class="tab-content active">
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-user-circle"></i> Personal Information</h3>
+                            <button class="btn-edit" onclick="editPersonalInfo()">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <label><i class="fas fa-user"></i> Full Name</label>
+                                    <p id="infoFullName">Loading...</p>
+                                </div>
+                                <div class="info-item">
+                                    <label><i class="fas fa-envelope"></i> Email</label>
+                                    <p id="infoEmail">Loading...</p>
+                                </div>
+                                <div class="info-item">
+                                    <label><i class="fas fa-phone"></i> Phone</label>
+                                    <p id="infoPhone">Not set</p>
+                                </div>
+                                <div class="info-item">
+                                    <label><i class="fas fa-birthday-cake"></i> Date of Birth</label>
+                                    <p id="infoDOB">Not set</p>
+                                </div>
+                                <div class="info-item">
+                                    <label><i class="fas fa-venus-mars"></i> Gender</label>
+                                    <p id="infoGender">Loading...</p>
+                                </div>
+                                <div class="info-item">
+                                    <label><i class="fas fa-map-marker-alt"></i> Address</label>
+                                    <p id="infoAddress">Not set</p>
+                                </div>
+                                <div class="info-item">
+                                    <label><i class="fas fa-city"></i> City</label>
+                                    <p id="infoCity">Not set</p>
+                                </div>
+                                <div class="info-item">
+                                    <label><i class="fas fa-flag"></i> Country</label>
+                                    <p id="infoCountry">Not set</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-shield-alt"></i> Account Security</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="security-items">
+                                <div class="security-item">
+                                    <i class="fas fa-key"></i>
+                                    <div>
+                                        <h4>Password</h4>
+                                        <p>Last changed: <span id="lastPasswordChange">Never</span></p>
+                                    </div>
+                                    <button class="btn-change" onclick="changePassword()">
+                                        Change Password
+                                    </button>
+                                </div>
+                                <div class="security-item">
+                                    <i class="fas fa-mobile-alt"></i>
+                                    <div>
+                                        <h4>Two-Factor Authentication</h4>
+                                        <p>Add an extra layer of security</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" id="twoFactorToggle">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="security-item">
+                                    <i class="fas fa-history"></i>
+                                    <div>
+                                        <h4>Login History</h4>
+                                        <p>View recent login activity</p>
+                                    </div>
+                                    <button class="btn-view" onclick="viewLoginHistory()">
+                                        View History
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Medical Info Tab -->
+                <div id="medicalTab" class="tab-content">
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-heartbeat"></i> Medical Information</h3>
+                            <button class="btn-edit" onclick="editMedicalInfo()">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="medical-section">
+                                <h4><i class="fas fa-allergies"></i> Allergies</h4>
+                                <div id="allergiesList" class="tags-list">
+                                    <span class="no-data">No allergies recorded</span>
+                                </div>
+                            </div>
+                            
+                            <div class="medical-section">
+                                <h4><i class="fas fa-pills"></i> Current Medications</h4>
+                                <div id="medicationsList" class="medications-list">
+                                    <span class="no-data">No current medications</span>
+                                </div>
+                            </div>
+                            
+                            <div class="medical-section">
+                                <h4><i class="fas fa-history"></i> Medical History</h4>
+                                <div id="medicalHistory" class="history-list">
+                                    <span class="no-data">No medical history recorded</span>
+                                </div>
+                            </div>
+                            
+                            <div class="medical-section">
+                                <h4><i class="fas fa-dna"></i> Chronic Conditions</h4>
+                                <div id="conditionsList" class="tags-list">
+                                    <span class="no-data">No chronic conditions</span>
+                                </div>
+                            </div>
+                            
+                            <div class="medical-section">
+                                <h4><i class="fas fa-weight"></i> Vital Statistics</h4>
+                                <div class="vitals-grid">
+                                    <div class="vital-item">
+                                        <label>Height</label>
+                                        <p id="vitalHeight">Not set</p>
+                                    </div>
+                                    <div class="vital-item">
+                                        <label>Weight</label>
+                                        <p id="vitalWeight">Not set</p>
+                                    </div>
+                                    <div class="vital-item">
+                                        <label>Blood Type</label>
+                                        <p id="vitalBloodType">Not set</p>
+                                    </div>
+                                    <div class="vital-item">
+                                        <label>BMI</label>
+                                        <p id="vitalBMI">Not set</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Insurance Tab -->
+                <div id="insuranceTab" class="tab-content">
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-file-medical-alt"></i> Insurance Information</h3>
+                            <button class="btn-add" onclick="addInsurance()">
+                                <i class="fas fa-plus"></i> Add Insurance
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div id="insuranceList" class="insurance-list">
+                                <div class="empty-state">
+                                    <i class="fas fa-file-medical-alt"></i>
+                                    <h3>No Insurance Added</h3>
+                                    <p>Add your insurance information for faster appointments</p>
+                                    <button class="btn-primary" onclick="addInsurance()">
+                                        <i class="fas fa-plus"></i> Add Insurance
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emergency Contacts Tab -->
+                <div id="emergencyTab" class="tab-content">
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-phone-alt"></i> Emergency Contacts</h3>
+                            <button class="btn-add" onclick="addEmergencyContact()">
+                                <i class="fas fa-plus"></i> Add Contact
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div id="emergencyContacts" class="contacts-list">
+                                <div class="empty-state">
+                                    <i class="fas fa-users"></i>
+                                    <h3>No Emergency Contacts</h3>
+                                    <p>Add emergency contacts for critical situations</p>
+                                    <button class="btn-primary" onclick="addEmergencyContact()">
+                                        <i class="fas fa-plus"></i> Add Contact
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-heart"></i> Primary Care Physician</h3>
+                        </div>
+                        <div class="card-body">
+                            <div id="primaryPhysician" class="physician-card">
+                                <div class="empty-state">
+                                    <i class="fas fa-user-md"></i>
+                                    <h3>No Primary Physician</h3>
+                                    <p>Set your primary care physician for better healthcare management</p>
+                                    <button class="btn-primary" onclick="setPrimaryPhysician()">
+                                        <i class="fas fa-search"></i> Find Physician
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Hidden file input for avatar -->
+    <input type="file" id="avatarUpload" accept="image/*" style="display: none;">
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/patient-profile.js"></script>
+</body>
+</html>

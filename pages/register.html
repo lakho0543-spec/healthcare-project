@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | HealthCare Connect</title>
+    
+    <!-- Supabase Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../assets/js/supabase-config.js"></script>
+    
+    <!-- ICONS & FONTS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- ANIMATIONS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/register.css">
+</head>
+<body>
+    <!-- ANIMATED BACKGROUND -->
+    <div class="register-bg-animation">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+        <div class="floating-shape shape-4"></div>
+    </div>
+
+    <!-- BACK BUTTON -->
+    <div class="back-btn-container" data-aos="fade-right">
+        <button class="back-btn" onclick="goBack()">
+            <i class="fas fa-arrow-left"></i> Back to Home
+        </button>
+    </div>
+
+    <!-- MAIN REGISTER CONTAINER -->
+    <div class="register-container">
+        <!-- STEP 1: ROLE SELECTION -->
+        <div class="register-step active" id="step1">
+            <div class="step-header" data-aos="fade-up">
+                <div class="step-indicator">
+                    <div class="step-circle active">1</div>
+                    <div class="step-line"></div>
+                    <div class="step-circle">2</div>
+                    <div class="step-line"></div>
+                    <div class="step-circle">3</div>
+                </div>
+                <h2>Who are you?</h2>
+                <p class="step-subtitle">Select your role to get started</p>
+            </div>
+
+            <!-- ANIMATED ROLE SELECTION -->
+            <div class="role-selection" data-aos="zoom-in" data-aos-delay="200">
+                <!-- PATIENT CARD -->
+                <div class="role-option" id="patientOption" onclick="selectRoleOption('patient')">
+                    <div class="role-icon">
+                        <i class="fas fa-user-injured"></i>
+                    </div>
+                    <div class="role-content">
+                        <h3>Patient</h3>
+                        <p>Find and book appointments with doctors</p>
+                        <ul class="role-features">
+                            <li><i class="fas fa-check"></i> Find specialized doctors</li>
+                            <li><i class="fas fa-check"></i> Book instant appointments</li>
+                            <li><i class="fas fa-check"></i> Medical record tracking</li>
+                        </ul>
+                    </div>
+                    <div class="selection-check">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="role-glow"></div>
+                </div>
+
+                <!-- DOCTOR CARD -->
+                <div class="role-option" id="doctorOption" onclick="selectRoleOption('doctor')">
+                    <div class="role-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="role-content">
+                        <h3>Doctor</h3>
+                        <p>Manage your practice and appointments</p>
+                        <ul class="role-features">
+                            <li><i class="fas fa-check"></i> Manage appointments</li>
+                            <li><i class="fas fa-check"></i> Patient management</li>
+                            <li><i class="fas fa-check"></i> Professional profile</li>
+                        </ul>
+                    </div>
+                    <div class="selection-check">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="role-glow"></div>
+                </div>
+            </div>
+
+            <!-- NEXT BUTTON -->
+            <div class="step-actions" data-aos="fade-up" data-aos-delay="400">
+                <button class="btn-next" onclick="nextStep()" id="nextBtn1" disabled>
+                    Continue <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- STEP 2: BASIC INFORMATION -->
+        <div class="register-step" id="step2">
+            <div class="step-header" data-aos="fade-up">
+                <div class="step-indicator">
+                    <div class="step-circle completed">✓</div>
+                    <div class="step-line active"></div>
+                    <div class="step-circle active">2</div>
+                    <div class="step-line"></div>
+                    <div class="step-circle">3</div>
+                </div>
+                <h2>Basic Information</h2>
+                <p class="step-subtitle">Tell us about yourself</p>
+            </div>
+
+            <!-- FORM WITH FLOATING LABELS -->
+            <form class="register-form" data-aos="fade-up" data-aos-delay="200">
+                <div class="form-grid">
+                    <!-- FULL NAME -->
+                    <div class="form-group floating-input">
+                        <input type="text" id="fullName" required>
+                        <label for="fullName">
+                            <i class="fas fa-user"></i> Full Name
+                        </label>
+                        <div class="input-line"></div>
+                    </div>
+
+                    <!-- EMAIL -->
+                    <div class="form-group floating-input">
+                        <input type="email" id="email" required>
+                        <label for="email">
+                            <i class="fas fa-envelope"></i> Email Address
+                        </label>
+                        <div class="input-line"></div>
+                    </div>
+
+                    <!-- PASSWORD -->
+                    <div class="form-group floating-input">
+                        <input type="password" id="password" required>
+                        <label for="password">
+                            <i class="fas fa-lock"></i> Password
+                        </label>
+                        <div class="input-line"></div>
+                        <div class="password-strength">
+                            <div class="strength-bar"></div>
+                            <span class="strength-text">Password strength</span>
+                        </div>
+                    </div>
+
+                    <!-- CONFIRM PASSWORD -->
+                    <div class="form-group floating-input">
+                        <input type="password" id="confirmPassword" required>
+                        <label for="confirmPassword">
+                            <i class="fas fa-lock"></i> Confirm Password
+                        </label>
+                        <div class="input-line"></div>
+                    </div>
+
+                    <!-- AGE -->
+                    <div class="form-group floating-input">
+                        <input type="number" id="age" min="1" max="120" required>
+                        <label for="age">
+                            <i class="fas fa-birthday-cake"></i> Age
+                        </label>
+                        <div class="input-line"></div>
+                    </div>
+
+                    <!-- GENDER -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-venus-mars"></i> Gender
+                        </label>
+                        <div class="gender-options">
+                            <div class="gender-option" onclick="selectGender('male')">
+                                <i class="fas fa-mars"></i>
+                                <span>Male</span>
+                            </div>
+                            <div class="gender-option" onclick="selectGender('female')">
+                                <i class="fas fa-venus"></i>
+                                <span>Female</span>
+                            </div>
+                            <div class="gender-option" onclick="selectGender('other')">
+                                <i class="fas fa-genderless"></i>
+                                <span>Other</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP BUTTONS -->
+                <div class="step-actions" data-aos="fade-up" data-aos-delay="400">
+                    <button type="button" class="btn-prev" onclick="prevStep()">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                    <button type="button" class="btn-next" onclick="nextStep()" id="nextBtn2">
+                        Continue <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- STEP 3: ROLE-SPECIFIC INFORMATION -->
+        <div class="register-step" id="step3">
+            <div class="step-header" data-aos="fade-up">
+                <div class="step-indicator">
+                    <div class="step-circle completed">✓</div>
+                    <div class="step-line completed"></div>
+                    <div class="step-circle completed">✓</div>
+                    <div class="step-line active"></div>
+                    <div class="step-circle active">3</div>
+                </div>
+                <h2 id="step3Title">Additional Information</h2>
+                <p class="step-subtitle" id="step3Subtitle">Complete your profile</p>
+            </div>
+
+            <!-- PATIENT FIELDS (Hidden by default) -->
+            <div class="role-form" id="patientForm">
+                <form class="register-form" data-aos="fade-up" data-aos-delay="200">
+                    <div class="form-grid">
+                        <!-- CITY -->
+                        <div class="form-group floating-input">
+                            <input type="text" id="city" required>
+                            <label for="city">
+                                <i class="fas fa-city"></i> City
+                            </label>
+                            <div class="input-line"></div>
+                        </div>
+
+                        <!-- SYMPTOMS (Optional) -->
+                        <div class="form-group floating-input">
+                            <textarea id="symptoms" rows="3"></textarea>
+                            <label for="symptoms">
+                                <i class="fas fa-notes-medical"></i> Symptoms / Problem (Optional)
+                            </label>
+                            <div class="input-line"></div>
+                        </div>
+
+                        <!-- MEDICAL HISTORY -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-history"></i> Any Medical History?
+                            </label>
+                            <div class="checkbox-options">
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="history">
+                                    <span class="checkmark"></span>
+                                    <span>Diabetes</span>
+                                </label>
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="history">
+                                    <span class="checkmark"></span>
+                                    <span>High BP</span>
+                                </label>
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="history">
+                                    <span class="checkmark"></span>
+                                    <span>Heart Issues</span>
+                                </label>
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="history">
+                                    <span class="checkmark"></span>
+                                    <span>Asthma</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- DOCTOR FIELDS (Hidden by default) -->
+            <div class="role-form" id="doctorForm">
+                <form class="register-form" data-aos="fade-up" data-aos-delay="200">
+                    <div class="form-grid">
+                        <!-- SPECIALIZATION -->
+                        <div class="form-group floating-input">
+                            <input type="text" id="specialization" required>
+                            <label for="specialization">
+                                <i class="fas fa-stethoscope"></i> Specialization
+                            </label>
+                            <div class="input-line"></div>
+                        </div>
+
+                        <!-- EXPERIENCE -->
+                        <div class="form-group floating-input">
+                            <input type="number" id="experience" min="0" max="60" required>
+                            <label for="experience">
+                                <i class="fas fa-briefcase"></i> Experience (Years)
+                            </label>
+                            <div class="input-line"></div>
+                        </div>
+
+                        <!-- LICENSE NUMBER -->
+                        <div class="form-group floating-input">
+                            <input type="text" id="licenseNumber" required>
+                            <label for="licenseNumber">
+                                <i class="fas fa-id-card"></i> Medical License Number
+                            </label>
+                            <div class="input-line"></div>
+                        </div>
+
+                        <!-- QUALIFICATION -->
+                        <div class="form-group floating-input">
+                            <textarea id="qualification" rows="2" required></textarea>
+                            <label for="qualification">
+                                <i class="fas fa-graduation-cap"></i> Highest Qualification
+                            </label>
+                            <div class="input-line"></div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- TERMS AND SUBMIT -->
+            <div class="terms-section" data-aos="fade-up" data-aos-delay="400">
+                <label class="terms-checkbox">
+                    <input type="checkbox" id="termsCheckbox" required>
+                    <span class="checkmark"></span>
+                    <span>I agree to the <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a></span>
+                </label>
+
+                <!-- SUBMIT BUTTON -->
+                <div class="step-actions">
+                    <button type="button" class="btn-prev" onclick="prevStep()">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                    <button type="button" class="btn-submit" onclick="submitRegistration()" id="submitBtn">
+                        <span class="submit-text">Create Account</span>
+                        <div class="submit-loader">
+                            <div class="loader-dot"></div>
+                            <div class="loader-dot"></div>
+                            <div class="loader-dot"></div>
+                        </div>
+                        <i class="fas fa-check-circle"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUCCESS MODAL (Hidden) -->
+    <div class="success-modal" id="successModal">
+        <div class="modal-content">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Registration Successful!</h2>
+            <p id="successMessage">Your account has been created successfully.</p>
+            <div class="modal-actions">
+                <button class="btn-modal" onclick="goToLogin()">
+                    <i class="fas fa-sign-in-alt"></i> Login Now
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../assets/js/register.js"></script>
+    
+    <script>
+        // Initialize animations
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+
+        // Navigation functions
+        function goBack() {
+            window.location.href = '../index.html';
+        }
+
+        function goToLogin() {
+            window.location.href = 'login.html';
+        }
+
+        // Check if role was selected from homepage
+        window.onload = function() {
+            const selectedRole = localStorage.getItem('selectedRole');
+            if (selectedRole) {
+                selectRoleOption(selectedRole);
+                localStorage.removeItem('selectedRole');
+            }
+        };
+    </script>
+</body>
+</html>
